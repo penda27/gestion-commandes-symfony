@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail commande #{{ commande.id }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1>Commande #{{ commande.id }}</h1>
+            
+            <div class="card mb-3">
+                <div class="card-body">
+                    <p><strong>Date :</strong> {{ commande.date|date('d/m/Y H:i') }}</p>
+                    <p><strong>Montant total :</strong> {{ commande.montant }} €</p>
+                    <p><strong>Nombre d'articles :</strong> {{ commande.nombreAchats }}</p>
+                </div>
+            </div>
+
+            <h3>Lignes de commande</h3>
+            {% if commande.achats|length > 0 %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Quantité</th>
+                                <th>Prix unitaire</th>
+                                <th>Sous-total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for achat in commande.achats %}
+                                <tr>
+                                    <td>{{ achat.produit.libelle }}</td>
+                                    <td>{{ achat.qteAchete }}</td>
+                                    <td>{{ achat.prixUnitaire }} €</td>
+                                    <td>{{ achat.calculerSousTotal() }} €</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-warning">Aucune ligne dans cette commande.</div>
+            {% endif %}
+
+            <div class="mt-4">
+                <a href="{{ path('app_commande_index') }}" class="btn btn-secondary">Retour à la liste</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

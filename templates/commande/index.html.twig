@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Liste des commandes</h1>
+        <a href="{{ path('app_commande_new') }}" class="btn btn-primary">+ Nouvelle commande</a>
+    </div>
+
+    <table class="table table-striped border">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Montant</th>
+                <th>Détails articles</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cmd in commandes %}
+            <tr>
+                <td>#{{ cmd.id }}</td>
+                <td>{{ cmd.date|date('d/m/Y H:i') }}</td>
+                <td class="fw-bold text-success">{{ cmd.montant }} €</td>
+                <td>
+                    <ul class="mb-0">
+                    {% for achat in cmd.achats %}
+                        <li>{{ achat.produit.libelle }} (x{{ achat.qteAchete }})</li>
+                    {% endfor %}
+                    </ul>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="text-center">Aucune commande trouvée.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

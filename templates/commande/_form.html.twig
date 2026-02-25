@@ -1,0 +1,47 @@
+{{ form_start(form) }}
+<div class="row">
+    <div class="col-md-6">
+        {{ form_row(form.date) }}
+    </div>
+</div>
+
+<fieldset>
+    <legend>Lignes de commande</legend>
+    <div id="achats" data-prototype="{{ form_widget(form.achats.vars.prototype)|e('html_attr') }}">
+        {% for achat in form.achats %}
+            <div class="achat-row mb-3 p-3 border rounded">
+                {{ form_errors(achat) }}
+                <div class="row">
+                    <div class="col-md-5">{{ form_widget(achat.produit) }}</div>
+                    <div class="col-md-3">{{ form_widget(achat.qteAchete) }}</div>
+                    <div class="col-md-4">
+                        <button type="button" class="btn btn-sm btn-danger remove-achat">Supprimer</button>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <button type="button" id="add-achat" class="btn btn-outline-success mb-3">Ajouter une ligne</button>
+</fieldset>
+
+{{ form_row(form._token) }}
+<button class="btn btn-primary">{{ button_label|default('Sauvegarder') }}</button>
+{{ form_end(form) }}
+
+<script>
+document.getElementById('add-achat').addEventListener('click', function() {
+    const prototype = document.querySelector('#achats').dataset.prototype;
+    const index = document.querySelectorAll('.achat-row').length;
+    const newForm = prototype.replace(/__name__/g, index);
+    const div = document.createElement('div');
+    div.className = 'achat-row mb-3 p-3 border rounded';
+    div.innerHTML = newForm;
+    document.getElementById('achats').insertBefore(div, document.getElementById('add-achat').parentNode);
+});
+
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('remove-achat')) {
+        e.target.closest('.achat-row').remove();
+    }
+});
+</script>

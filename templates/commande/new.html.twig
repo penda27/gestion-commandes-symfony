@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<div class="container mt-5">
+    <h1>Créer une commande</h1>
+    <form method="POST" id="order-form">
+        <div id="items-container">
+            <div class="row mb-3 item-row border p-3 rounded bg-light">
+                <div class="col-md-6">
+                    <label>Produit</label>
+                    <select name="produit[]" class="form-select" required>
+                        {% for p in produits %}
+                            <option value="{{ p.id }}">{{ p.libelle }} ({{ p.prix }}€)</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label>Quantité</label>
+                    <input type="number" name="qte[]" class="form-control" value="1" min="1" required>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="button" class="btn btn-danger w-100" onclick="this.closest('.item-row').remove()">Supprimer</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="button" class="btn btn-outline-secondary" id="add-item"> Ajouter un produit</button>
+            <button type="submit" class="btn btn-success btn-lg float-end">Valider la commande</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('add-item').addEventListener('click', () => {
+        const container = document.getElementById('items-container');
+        const firstRow = container.querySelector('.item-row');
+        const newRow = firstRow.cloneNode(true);
+        newRow.querySelector('input').value = 1;
+        container.appendChild(newRow);
+    });
+</script>
+{% endblock %}
